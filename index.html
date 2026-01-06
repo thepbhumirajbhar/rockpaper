@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ROCK PAPER SCISSORS</title>
+  <style>
+    body{
+      font-family: sans-serif;
+      background-color: #f4f4f4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container{
+      background: white;
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 90%;
+      max-width: 500px;
+    }
+
+    h1{
+      margin-bottom: 2 rem ;
+    }
+
+    .scoreboard {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 2rem;
+      border: 2px solid #333;
+      border-radius: 8px;
+      padding: 10px;
+    }
+
+    .score-box { 
+      font-size: 1.2rem; 
+    }
+    .score-val { 
+      font-size: 2.5rem; font-weight: bold; display: block; 
+    }
+
+    .choices{
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 2rem;
+    }
+
+    .choice-btn {
+      background: white;
+      border: 2px solid #333;
+      border-radius: 50%;
+      width: 80px;
+      height: 80px;
+      font-size: 2rem;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .choice-btn:hover {
+      background-color: #eee;
+      transform: scale(1.1);
+    }
+
+    #message {
+      font-size: 1.2rem;
+      font-weight: bold;
+      min-height: 1.5em;
+    }
+    .reset-btn {
+      margin-top: 1rem;
+      padding: 10px 20px;
+      font-size: 1rem;
+      background-color: #ff4757;
+      color: white;
+      border: 5px black;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .reset-btn:hover {
+      background-color: #ff6b81;
+    }
+
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>ROCK PAPER SCISSORS</h1>
+    <div class="scoreboard">
+      <div class="score-box">
+        You
+        <span class="score-val" id="user-score">0</span>
+      </div>
+      <div class="score-box">
+        Comp
+        <span class="score-val" id="comp-score">0</span>
+      </div>
+    </div>
+
+    <div class="choices">
+      <button class="choice-btn" id="rock">🪨</button>
+      <button class="choice-btn" id="paper">📃</button>
+      <button class="choice-btn" id="scissors">✂️</button>
+    </div>
+
+    <p id="message">Make your move!</p>
+    <button id="reset" class="reset-btn">Reset Game</button>
+
+
+    <script>
+      let userScore=0;
+      let compScore=0;
+      const userScoreE1=document.getElementById("user-score");
+      const compScoreE1=document.getElementById("comp-score");
+      const messageE1= document.getElementById("message");
+
+
+      function playGround(userChoice){
+        const choices=['rock','paper','scissors']
+        const compChoice=choices[Math.floor(Math.random()*3)]
+
+        //draw
+        if(userChoice===compChoice){
+          messageE1.innerText=`Its a draw! You both picked ${userChoice}.`;
+          messageE1.style.color='#333';
+          return;
+        }
+
+        //win logic
+        const userWins=(userChoice==='rock' && compChoice==='scissors') || 
+                      (userChoice==='paper' && compChoice==='rock') || 
+                      (userChoice==='scissors' && compChoice==='paper');
+
+        if(userWins) {
+          userScore++;
+          userScoreE1.innerText = userScore;
+          messageE1.innerText = `You Win! ${userChoice} beats ${compChoice}.`;
+          messageE1.style.color = 'green';
+        }     
+
+        else{
+          compScore++;
+          compScoreE1.innerText = compScore;
+          messageE1.innerText = `You Lose! ${compChoice} beats ${userChoice}.`;
+          messageE1.style.color = 'red';
+        }      
+      }
+
+      document.getElementById('rock').addEventListener('click',()=> playGround('rock'));
+      document.getElementById('paper').addEventListener('click',()=> playGround('paper'));
+      document.getElementById('scissors').addEventListener('click',()=> playGround('scissors'));
+
+      document.getElementById('reset').addEventListener('click', () => {
+            userScore = 0;
+            compScore = 0;
+            userScoreE1.innerText = '0';
+            compScoreE1.innerText = '0';
+            messageE1.innerText = 'Make your move!';
+            messageE1.style.color = '#333';
+        });
+
+    </script>
+
+  </div>
+</body>
+</html>
